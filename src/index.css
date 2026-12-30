@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--app-canvas);
+  --color-surface: var(--app-surface);
+  --color-surface-muted: var(--app-surface-muted);
+  --color-ink: var(--app-ink);
+  --color-ink-secondary: var(--app-ink-secondary);
+  --color-ink-muted: var(--app-ink-muted);
+  --color-hairline: var(--app-hairline);
+  --color-accent: var(--app-accent);
+  --color-accent-hover: var(--app-accent-hover);
+  --color-accent-soft: var(--app-accent-soft);
+}
+
+:root {
+  --app-canvas: #F6F9FC;
+  --app-surface: #FFFFFF;
+  --app-surface-muted: #EFF4F9;
+  --app-ink: #1E293B;
+  --app-ink-secondary: #475569;
+  --app-ink-muted: #64748B;
+  --app-hairline: #E2E8F0;
+  --app-accent: #0369A1;
+  --app-accent-hover: #075985;
+  --app-accent-soft: #F0F9FF;
+}
+
+.dark {
+  color-scheme: dark;
+  --app-canvas: #0F172A;
+  --app-surface: #162032;
+  --app-surface-muted: #1E293B;
+  --app-ink: #F1F5F9;
+  --app-ink-secondary: #CBD5E1;
+  --app-ink-muted: #94A3B8;
+  --app-hairline: #2B394F;
+  --app-accent: #38BDF8;
+  --app-accent-hover: #0EA5E9;
+  --app-accent-soft: #0C4A6E;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--app-canvas);
+    color: var(--app-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: #0284C7;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #0284C7;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes settle-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-settle {
+  animation: settle-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-settle {
+    animation: none;
+  }
+}
